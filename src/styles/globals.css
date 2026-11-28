@@ -336,3 +336,6 @@ h2{font-size:clamp(1.625rem,2.795vw,2.6rem)}
 
 /* v2.7 extension - owner follow-up: landing page in-page section titles (landing-details) also 35% smaller. */
 .landing-details h2{font-size:clamp(1.105rem,1.95vw,1.69rem)}
+
+/* v2.8 - owner: reinstate visible hover on concierge choice buttons (mist rest -> slate-action hover, matches Send + active language pill). */
+.concierge-dialog .button.light:hover{background:var(--slate-action);color:var(--color-cream);border-color:var(--slate-action)}
