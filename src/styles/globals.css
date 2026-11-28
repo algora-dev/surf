@@ -333,3 +333,6 @@ h2{font-size:clamp(1.625rem,2.795vw,2.6rem)}
 .catalog-feature-copy h2{font-size:clamp(1.3rem,2.6vw,2.275rem)}
 @media(max-width:700px){h2{font-size:clamp(19.5px,3.9vw,26px)}}
 @media(max-width:620px){.catalog-top h1{font-size:clamp(1.95rem,7.15vw,3.055rem)}}
+
+/* v2.7 extension - owner follow-up: landing page in-page section titles (landing-details) also 35% smaller. */
+.landing-details h2{font-size:clamp(1.105rem,1.95vw,1.69rem)}
