@@ -5,14 +5,14 @@ Read `docs/PRODUCTION-INDEXING.md` first for the live indexing correction. It su
 ## Current release: v1.5
 Read `docs/ASSISTANT-PWA-V15.md` first. Integrate against the live v1.4 baseline, preserve deploy fixes and credentials, and run npm ci/test/typecheck/build. Never enable owner quick login on a public production or unprotected preview. No new database migration.
 
-# Península Surf School — v1.0 handover
+# Península Surf School – v1.0 handover
 
 This package supersedes v0.9 as a development candidate. Preserve the approved v0.9 design, brand assets, video and hero fade. The new scope is availability-aware enquiry form, owner-only calendar/inbox, and dedicated SEO pages for beginner lessons and board rental in EN/ES/FR. Read docs/BOOKING-SETUP.md first, then README.md and BRAND-ASSETS.md (older baseline instructions). Do not overwrite changes already made in the GitHub repository without reviewing its diff. Use a feature branch. Run `npm install`, `npm run typecheck`, `npm run test:booking`, `npm run build`, and commit lockfile after successful verification. Provision Supabase and owner login using the setup guide; test in protected Vercel preview. Do not deploy untested auth/database or turn on indexing. WhatsApp direct links and web responses work independently of a future WhatsApp API; no native automated WhatsApp replies, real bookings, notifications (unless optional Resend configured), or AI are live. Do not claim otherwise. Do not publish unconfirmed stock, fake reviews, prices, or outdated legal text. Confirm phone, branding/font licenses and privacy requirements. Return preview URL and actual test results.
 
 ## v1.1 requirements (latest)
 Read docs/CONCIERGE-V11.md before deployment. Keep Península in a dedicated Supabase project. Run the base schema and v1.1 migration, never use QuoteCore+ credentials. The website concierge is an enquiry qualification assistant, not a booking engine; only owner may confirm. Do not remove the manual fallback or claim WhatsApp was sent. Validate the approved exact-message handoff, privacy, API usage limits, authentication refresh, RLS and booking RPCs before live data. Preserve design, all 15 localized routes, and preview noindex. Test with actual model credentials and mobile devices. This supersedes old v1.0 instructions.
 
-## v1.2 update — highest-priority handover
+## v1.2 update – highest-priority handover
 Read `docs/ADMIN-ASSISTANT-V12.md` first; it supersedes older admin deployment steps. Use a protected preview with `PENINSULA_DEMO_MODE=true`, `SITE_INDEXABLE=false` and no credentials for initial owner testing. When connecting the dedicated Supabase project, apply `schema.sql`, `upgrade-v11.sql`, `upgrade-v12.sql` (only missing migrations, in order). Turn demo off before live integration; never bypass authentication on a real database. Configure server-side OpenAI and transcription model keys; no secrets in source. Test owner-only proposal/confirm, replay/stale and overlap protection, voice, auth, grants, and real device workflow. Preserve all approved public pages, design, translations, SEO, media and customer enquiry system. Run `npm test`, `npm run typecheck`, `npm run build` and commit package lock before Vercel. Return protected preview URL and explicit test results; no final launch or index until owner approval.
 
 ## v1.3 update
@@ -27,7 +27,7 @@ Read `docs/EXPERIENCE-V16.md`. Preserve live deployment fixes. Apply `supabase/u
 ## v1.7 integration
 Read `docs/LANGUAGE-TESTING-V17.md`. Preserve v1.6 functionality and existing deployment fixes. Never enable synthetic transcript logs with real data. Protect preview access and keep production diagnostics off. Verify live multilingual chat, Spanish admin, PWA icons and build before merge.
 
-## v1.8 — visual refinement, baseline fd79ca7
+## v1.8 – visual refinement, baseline fd79ca7
 Read `docs/VISUAL-REFINEMENT-V18.md`. The official palette in `src/styles/brand.css` is immutable unless the owner explicitly approves a brand change. Blue-led does not mean blue-only: use original Ocean Slate and Sea Mist, warm cream, and restrained Earth Brown accents. The four supplied contour WebPs are the only public patterns approved for this release; do not substitute synthetic SVGs, recolour logo artwork, or tile patterns over body copy. Preserve the approved hero artwork (see v2.0 below), watermark timing, layouts, typography, all multilingual content, assistant/admin features and deployment fixes. Scope this update to styling and decorative page classes. No dependency or database changes. Run the existing tests, typecheck, build and review the deployed preview before merge.
 
 ## v2.0 approved visual refinements
@@ -45,7 +45,7 @@ Four homepage cards: beginner lessons, private coaching, guided trips and rental
 - Central multilingual policy copy lives in `src/lib/concierge.ts` (`servicePolicy`) and is used by page FAQs and assistant knowledge. Preserve consistency when editing.
 - Both image galleries share `LessonCarousel`, 3575 ms autoplay, original photo proportions, blurred image backdrop, accessible round controls and reduced-motion support. No cream/white side bars. Keep horizontal spacing between related CTAs.
 
-## v2.3 — concise beginner page
+## v2.3 – concise beginner page
 Keep the beginner landing page to its existing hero/carousel, three short information blocks (first lesson, private/shared options, and location), and the existing closing enquiry CTA. Do not reintroduce the lengthy FAQ or related-services strip here. Retain the homepage FAQ, knowledge base, localized routes and metadata; refer detailed questions to the concierge or Cristian. Standard lessons remain two hours unless arranged otherwise. No database or dependency changes.
 
 ## v2.4 media rules

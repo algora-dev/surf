@@ -1,4 +1,4 @@
-# Production indexing — release-blocking correction (2026-12-05)
+# Production indexing – release-blocking correction (2026-12-05)
 
 This supersedes the older development-only indexing instructions. It does not replace the privacy, authentication, demo or preview security rules.
 

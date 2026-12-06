@@ -1,4 +1,4 @@
-# Península v2.2 — service policies and galleries
+# Península v2.2 – service policies and galleries
 Baseline: v2.1 supplied source. No database migration, new dependency or environment variable.
 
 - Beginner hero: 10 existing photos; shared carousel with a 3.575-second interval (35% shorter than 5.5 seconds), smooth crossfade, blurred photo backdrop for portrait images, SVG arrows, pause/play, reduced-motion support. Manual navigation pauses playback.

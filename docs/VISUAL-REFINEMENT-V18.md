@@ -1,4 +1,4 @@
-# v1.8 — Blue-led visual refinement
+# v1.8 – Blue-led visual refinement
 
 Baseline: uploaded `peninsula-surf-v1.7-fd79ca7.zip` (fd79ca7b20ff9e7f129a3616b1c6a4cb8c3345b3).
 

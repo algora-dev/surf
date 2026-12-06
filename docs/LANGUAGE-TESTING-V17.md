@@ -1,4 +1,4 @@
-# Península v1.7 — Spanish-first admin, public language choice and test diagnostics
+# Península v1.7 – Spanish-first admin, public language choice and test diagnostics
 
 Baseline: v1.6 development package (not a fresh export of the live repository). Merge against your deployed branch and preserve deployment fixes, environment variables and Supabase data. This release introduces no new dependencies or schema migrations. If upgrading directly from v1.5 or earlier, apply the outstanding migrations in the earlier handovers, including upgrade-v16.sql.
 

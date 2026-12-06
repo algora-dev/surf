@@ -6,7 +6,7 @@
 .final-cta{border-top:10px solid var(--color-mist)}
 @media(min-width:621px){.video-toggle{margin-right:64px}}
 
-/* V0.2 — brand-forward hero, stronger navigation, authentic pattern sections. */
+/* V0.2 – brand-forward hero, stronger navigation, authentic pattern sections. */
 .header{background:var(--slate-action);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .header.solid{background:var(--color-cream);box-shadow:0 2px 10px #4D5B6422}
 .header-inner{height:90px;gap:24px}
@@ -27,7 +27,7 @@ html{scroll-padding-top:105px}
 @media(max-width:700px){html{scroll-padding-top:80px}.header-inner{height:74px;width:calc(100% - 32px);gap:10px}.nav-logo{width:112px}.header-actions{gap:12px}.languages{font-size:12.5px;gap:8px}.header-book{display:none}.menu-toggle{display:block}.nav{display:none;position:absolute;top:74px;left:0;right:0;background:#f4f0e9;color:var(--slate-ink);padding:23px;box-shadow:0 8px 12px #0002}.nav.open{display:grid;gap:17px}.dropdown{position:static;box-shadow:none;padding:12px 0 0 15px}.hero-logo{width:min(31vw,138px);margin-bottom:12px}.hero h1{font-size:clamp(1.75rem,6.4vw,2.5rem)}.hero-content{gap:14px;padding-top:70px;padding-bottom:65px}.hero-sub{max-width:365px}.hero-location{font-size:10px}.patterned-founder{background-size:390px auto}.final-cta{background-size:420px auto}.final-content{width:100%}.final-art{display:none}}
 @media(max-width:360px){.header-inner{width:calc(100% - 24px)}.header-actions{gap:8px}.languages{gap:6px}.hero-content{gap:11px}.hero-logo{width:29vw}.hero-location{font-size:9px}}
 
-/* V0.3 — reduced visual hierarchy, brand-standard spacing and 8–12px corners. */
+/* V0.3 – reduced visual hierarchy, brand-standard spacing and 8–12px corners. */
 :root{--radius:10px}
 .wrap{width:calc(100% - 64px);max-width:var(--content-max)}
 .section{padding-block:clamp(64px,7vw,96px)}
@@ -55,7 +55,7 @@ h3{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;letter-spacing:-.02em}
 @media(max-width:700px){.wrap,.location-section{width:calc(100% - 40px)}.section{padding-block:48px}h2{font-size:clamp(30px,6vw,40px)}h3{font-size:24px}.hero-content{gap:20px;padding:74px 0 36px}.hero-logo{width:min(54vw,330px)}.hero h1{max-width:340px;font-size:17px}.nav-logo{width:112px}.languages{font-size:13.75px}.service-grid{gap:32px}.founder{padding-block:48px}.patterned-founder .founder-copy{padding:24px}.gallery{gap:8px}.location-section{padding:16px;gap:16px}.location-photo{height:240px}.location-copy{padding:8px}.shop-grid{gap:16px}.faq{padding-bottom:48px}.final-cta{padding:48px 20px}.final-content{padding:32px 20px}.footer{padding-top:40px}.catalog-panel{padding:24px}}
 @media(max-width:360px){.header-actions{gap:8px}.languages{gap:6px}.hero-logo{width:53vw}.hero h1{font-size:16px}}
 
-/* V0.4 — ocean slate navigation, 50% alpha on scroll, unchanged header heights. */
+/* V0.4 – ocean slate navigation, 50% alpha on scroll, unchanged header heights. */
 .header{background:var(--slate-action);color:var(--color-cream);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-shadow:0 1px 3px #19262caa}
 .header.scrolled{background:rgba(77,91,100,.93);box-shadow:0 1px 0 #6e7c8420}
 .nav-logo{width:175px}.nav{font-size:20.3125px}.nav>a,.shop-menu summary{white-space:nowrap}
@@ -64,7 +64,7 @@ h3{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;letter-spacing:-.02em}
 @media(max-width:900px){.nav-logo{width:143.75px}.nav{gap:12px}.header-actions{gap:10px}}
 @media(max-width:700px){.nav-logo{width:140px}.nav{font-size:20.3125px}}
 
-/* V0.5 — slate-led UI, mist hover and Instagram story reviews. */
+/* V0.5 – slate-led UI, mist hover and Instagram story reviews. */
 
 body{color:var(--slate-ink)}
 h1,h2,h3{color:var(--color-slate)}
@@ -85,7 +85,7 @@ h1,h2,h3{color:var(--color-slate)}
 .story-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:28px}.story-heading h2{color:var(--slate-ink)}.story-heading p{margin-top:10px}.instagram-link{flex-shrink:0}.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:850px;margin-inline:auto}.story-card{margin:0;min-width:0}.story-image{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:var(--radius);background:var(--color-cream)}.story-placeholder .story-image{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:var(--slate-ink);border:1px dashed var(--color-slate);font-size:14px}.story-card figcaption{padding:10px 0;font-size:14px;overflow-wrap:anywhere}.story-card figcaption a{text-decoration:underline}.story-preview-note{font-size:13px;text-align:center;margin-top:16px}.story-heading:last-child{margin-bottom:0}
 @media(max-width:700px){.story-heading{align-items:flex-start;flex-direction:column;gap:16px}.story-grid{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:68%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;gap:14px}.story-card{scroll-snap-align:start}.story-reviews{padding-block:48px}}
 
-/* V0.6 — warm brand colour bands, while retaining the slate UI and mist hover. */
+/* V0.6 – warm brand colour bands, while retaining the slate UI and mist hover. */
 .patterned-founder{background-color:var(--color-slate)}
 .location-band{background:var(--slate-ink);padding-block:clamp(48px,6vw,80px)}
 .location-section{background:transparent;color:var(--color-cream);padding:0;gap:clamp(24px,4vw,64px)}
@@ -107,10 +107,10 @@ h1,h2,h3{color:var(--color-slate)}
 .catalog-fragment{display:contents}
 .catalog-art{position:relative;overflow:hidden;min-width:0}.catalog-art img{position:absolute;inset:0;margin:auto;width:85%;height:100%;max-height:100%;max-width:100%;object-fit:contain}
 
-/* v0.8 — final polish, preserve approved palette and navigation dimensions. */
+/* v0.8 – final polish, preserve approved palette and navigation dimensions. */
 .catalog-feature-photo .board-fallback-art{object-fit:contain;padding:28px;height:100%}.collection-fallback{display:grid;place-items:center;height:100%;padding:clamp(24px,6vw,72px)}.collection-fallback img{object-fit:contain}.catalog-section.clothing h2{color:var(--color-cream)}.catalog-section:last-of-type{margin-bottom:32px}.catalog-feature-copy p{max-width:48ch}.catalog-jumps a:focus-visible,.shop-tile:focus-visible{outline-offset:5px}.header.scrolled .header-book{background:var(--slate-action);border-color:var(--slate-action)}.header.scrolled .header-book:hover{background:var(--color-mist);border-color:var(--color-mist);color:var(--slate-ink)}
 
-/* v0.9 — show the hero identity at full opacity, then leave it as a watermark.
+/* v0.9 – show the hero identity at full opacity, then leave it as a watermark.
    The video, shade, navigation and playback controls are deliberately unaffected. */
 @keyframes hero-watermark-fade {
   from { opacity: 1; }
@@ -154,7 +154,7 @@ h1,h2,h3{color:var(--color-slate)}
 /* Existing visually hidden hero headline; preserve the approved hero treatment. */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* v1.8 — targeted colour refinement. Keep layout, content and interactions unchanged.
+/* v1.8 – targeted colour refinement. Keep layout, content and interactions unchanged.
    The four original contour images are decorative, never tiled behind body copy. */
 .site-shell .button { border-color: var(--slate-action); }
 .site-shell .button:hover { background: var(--color-mist); color: var(--slate-ink); border-color: var(--slate-ink); }
@@ -225,7 +225,7 @@ h1,h2,h3{color:var(--color-slate)}
 .service-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%}.service-actions .landing-link{margin-top:0}.service-actions .button{margin-top:0}.service>p:not(.eyebrow){margin-bottom:20px}.footer .footer-instagram{display:flex;align-items:center;gap:8px;width:fit-content}.footer-instagram svg{flex:none}
 @media(min-width:701px){.service-actions{min-height:120px;display:grid;grid-template-rows:44px 1fr;justify-items:start;align-items:start}.service-actions .button{height:44px;min-height:44px}.service-actions .landing-link{align-self:start}.service h3{min-height:2.4em}.service>p:not(.eyebrow){flex:1}}
 
-/* v2.0 — solid, shadow-free header; one blue action colour. */
+/* v2.0 – solid, shadow-free header; one blue action colour. */
 .site-shell .header, .site-shell .header.scrolled, .site-shell .header.solid {
   background: var(--slate-action); color: var(--color-cream);
   opacity: 1; backdrop-filter: none; -webkit-backdrop-filter: none;
@@ -276,7 +276,7 @@ h1,h2,h3{color:var(--color-slate)}
 @media(prefers-reduced-motion:reduce){.lesson-slide,.service-photo img{transition:none}}
 .lesson-slide.landscape img{object-fit:cover}.lesson-slide.portrait img{object-fit:contain}
 
-/* v2.2 — shared photo galleries, compact rental page, and spaced related actions. */
+/* v2.2 – shared photo galleries, compact rental page, and spaced related actions. */
 .lesson-carousel-frame{background:var(--color-mist);isolation:isolate}
 .lesson-slide-backdrop{position:absolute;inset:-18px;background-position:center;background-size:cover;filter:blur(20px) brightness(.72);transform:scale(1.08)}
 .lesson-slide img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain}
@@ -297,10 +297,10 @@ h1,h2,h3{color:var(--color-slate)}
 @media(max-width:720px){.page-rental .landing-details{grid-template-columns:1fr}.landing-related>.wrap{gap:12px}.landing-related .button{padding-inline:18px}.lesson-carousel-controls{gap:10px}}
 @media(prefers-reduced-motion:reduce){.lesson-slide{transition:none}}
 
-/* v2.3 — concise beginner lesson information; retain the three-column layout. */
+/* v2.3 – concise beginner lesson information; retain the three-column layout. */
 .page-beginner .landing-details{padding-block:clamp(36px,5vw,64px)}
 
-/* V2.5 — original Instagram post covers, edge crops only. */
+/* V2.5 – original Instagram post covers, edge crops only. */
 .story-post{display:block;border-radius:var(--radius);overflow:hidden;color:var(--slate-ink);text-decoration:none;transition:background-color .2s ease;}
 .story-post .story-image{aspect-ratio:3/4;object-fit:contain;background:transparent;border-radius:var(--radius);height:auto;}
 .story-post-label{display:flex;align-items:center;gap:8px;padding:12px 10px;font-size:13px;line-height:1.4;}

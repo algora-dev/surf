@@ -1,4 +1,4 @@
-# Península v2.1 — service navigation and lesson photos
+# Península v2.1 – service navigation and lesson photos
 
 Baseline: v2.0. Merge into the live repository preserving deployment-specific changes. No database migration, new dependencies, API configuration or admin changes.
 

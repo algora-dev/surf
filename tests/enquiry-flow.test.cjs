@@ -68,7 +68,7 @@ const order=flow.purchaseDetails('en','custom',prose);
 const translated=flow.localizeFlowDraft({...blank(4),details:order},'en','es');
 assert.equal(flow.getPurchaseKind(translated.details),'custom');
 assert.equal(flow.purchaseNeeds(translated.details),prose);
-assert.match(translated.details,/^Tabla a medida — /);
+assert.match(translated.details,/^Tabla a medida – /);
 assert.equal(flow.getPurchaseKind('I want a repair for my board'),'');
 
 // Unsent notes are kept without hidden truncation; oversized notes can be edited in UI.

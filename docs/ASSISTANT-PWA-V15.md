@@ -1,4 +1,4 @@
-# v1.5 — fast confirmations and installable admin
+# v1.5 – fast confirmations and installable admin
 
 Baseline: supplied live repository archive `peninsula-surf-v1.4-9b16772.zip` (commit `9b16772`). No dependencies added, no SQL migration, no new credentials. Preserve any deployment fixes after that commit. The public pages, enquiry mode toggle, SEO, data and existing authenticated proposal RPC are retained.
 

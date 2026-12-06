@@ -1,4 +1,4 @@
-# Península v1.3 — bilingual admin and testing reset
+# Península v1.3 – bilingual admin and testing reset
 
 This release extends v1.2, preserving the public website and concierge. No new database migration is required. Read ADMIN-ASSISTANT-V12.md, CONCIERGE-V11.md and .env.example for full configuration.
 

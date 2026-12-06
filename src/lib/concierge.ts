@@ -7,9 +7,9 @@ export const blank=(service=0):Draft=>({service,date:'',time:'',quantity:'',leve
 export const questions=['service','date','quantity','level','time','duration','format','details'] as const;
 // Owner-confirmed operating policies (v2.2). All prices, stock and exceptions require Cristian's approval.
 export const servicePolicy={
- en:{duration:businessFacts.en.lessonDuration,lesson:businessFacts.en.lesson,lessonQuestion:'How long is a surf lesson?',rental:businessFacts.en.rental,purchase:businessFacts.en.purchase,custom:'Other duration — arrange with Cristian',rentalShort:businessFacts.en.rentalShort},
- es:{duration:businessFacts.es.lessonDuration,lesson:businessFacts.es.lesson,lessonQuestion:'¿Cuánto dura una clase de surf?',rental:businessFacts.es.rental,purchase:businessFacts.es.purchase,custom:'Otra duración — acordar con Cristian',rentalShort:businessFacts.es.rentalShort},
- fr:{duration:businessFacts.fr.lessonDuration,lesson:businessFacts.fr.lesson,lessonQuestion:'Combien de temps dure un cours de surf ?',rental:businessFacts.fr.rental,purchase:businessFacts.fr.purchase,custom:'Autre durée — à convenir avec Cristian',rentalShort:businessFacts.fr.rentalShort}
+ en:{duration:businessFacts.en.lessonDuration,lesson:businessFacts.en.lesson,lessonQuestion:'How long is a surf lesson?',rental:businessFacts.en.rental,purchase:businessFacts.en.purchase,custom:'Other duration – arrange with Cristian',rentalShort:businessFacts.en.rentalShort},
+ es:{duration:businessFacts.es.lessonDuration,lesson:businessFacts.es.lesson,lessonQuestion:'¿Cuánto dura una clase de surf?',rental:businessFacts.es.rental,purchase:businessFacts.es.purchase,custom:'Otra duración – acordar con Cristian',rentalShort:businessFacts.es.rentalShort},
+ fr:{duration:businessFacts.fr.lessonDuration,lesson:businessFacts.fr.lesson,lessonQuestion:'Combien de temps dure un cours de surf ?',rental:businessFacts.fr.rental,purchase:businessFacts.fr.purchase,custom:'Autre durée – à convenir avec Cristian',rentalShort:businessFacts.fr.rentalShort}
 } as const;
 export const isLessonService=(service:number)=>service===1||service===2;
 export function applyLessonDefault(locale:Locale,d:Draft):Draft{return isLessonService(d.service)&&!d.duration?{...d,duration:servicePolicy[locale].duration}:d;}

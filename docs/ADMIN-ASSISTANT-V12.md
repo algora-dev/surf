@@ -1,4 +1,4 @@
-# Península v1.2 — admin assistant and deployment
+# Península v1.2 – admin assistant and deployment
 
 This release extends the complete v1.1 codebase. It keeps the five public pages in three languages, SEO metadata, public enquiry concierge, group matching, WhatsApp handoff, inbox and existing private calendar. No real services have been provisioned or connected. Use a dedicated Península Supabase project, never QuoteCore+.
 

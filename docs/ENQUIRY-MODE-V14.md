@@ -1,4 +1,4 @@
-# Península v1.4 — enquiry mode and resilience
+# Península v1.4 – enquiry mode and resilience
 
 ## Scope
 A small update to v1.3, preserving the approved design, fifteen localized public routes, SEO, private admin assistant, calendar, existing inbox and group matching. No new dependencies or external accounts. The admin Settings / Ajustes page has a bilingual, confirmed selector for Smart assistant / Asistente inteligente and Direct WhatsApp / WhatsApp directo. The demo setting is browser-local only; factory reset restores smart as the demo default.

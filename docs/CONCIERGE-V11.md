@@ -1,4 +1,4 @@
-# Península v1.1 — enquiry concierge and owner dashboard
+# Península v1.1 – enquiry concierge and owner dashboard
 
 ## Approved operating model
 The public site is a conversational enquiry engine, not a reservation system. Cristian retains control of pricing, timing, ocean safety, availability, group combinations and confirmation. WhatsApp is the final handoff and normal human conversation; there is no WhatsApp Business Platform API, no automatic send, and no WhatsApp inbox synchronization. The customer must press Send in WhatsApp. An enquiry submitted without WhatsApp requires a phone or email. On the WhatsApp path contact details are optional; an enquiry without contact information is not actionable until the customer actually sends the WhatsApp message. The app labels this accurately. The same reference and approved message appear in the private inbox and the click-to-chat draft. A direct WhatsApp option remains for accessibility and when the AI/database is unavailable.

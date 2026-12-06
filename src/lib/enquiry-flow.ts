@@ -65,19 +65,19 @@ export function localDate(offset=0,now=new Date()):string {
 }
 export function getPurchaseKind(details:string):PurchaseKind|'' {
   for(const values of Object.values(purchaseKinds))for(const key of ['stock','custom','repair'] as PurchaseKind[]){
-    if(details===values[key]||details.startsWith(values[key]+' — '))return key;
+    if(details===values[key]||details.startsWith(values[key]+' – '))return key;
   }
   return '';
 }
 export function purchaseNeeds(details:string):string {
   for(const values of Object.values(purchaseKinds))for(const text of Object.values(values)){
     if(details===text)return '';
-    if(details.startsWith(text+' — '))return details.slice(text.length+3);
+    if(details.startsWith(text+' – '))return details.slice(text.length+3);
   }
   return details;
 }
 export function purchaseDetails(locale:Locale,kind:PurchaseKind,needs:string):string {
-  return [purchaseKinds[locale][kind],needs.trim()].filter(Boolean).join(' — ').slice(0,600);
+  return [purchaseKinds[locale][kind],needs.trim()].filter(Boolean).join(' – ').slice(0,600);
 }
 export function localizeFlowDraft(draft:Draft,from:Locale,to:Locale):Draft {
   const next=localizeDraft(draft,from,to),kind=getPurchaseKind(draft.details);
