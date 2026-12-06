@@ -1,6 +1,7 @@
 'use client';
 import * as React from 'react';
 import {copy,type Locale} from '../lib/content';
+import {responsiveImage,gallerySizes} from '../lib/responsive-media';
 const extra=[
  ['beach-group-warmup','Group warming up on the beach','Grupo calentando en la playa','Échauffement collectif sur la plage'],
  ['one-to-one-beach-instruction','One-to-one surf instruction on the sand','Instrucción individual de surf en la arena','Cours individuel de surf sur le sable'],
@@ -34,12 +35,40 @@ export default class LessonCarousel extends React.Component<Props,State>{
  timer:ReturnType<typeof setInterval>|undefined;
  motion:MediaQueryList|null=null;
  componentDidMount(){this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');this.setState({ready:true,playing:!this.motion.matches});this.motion.addEventListener?.('change',this.motionChange);document.addEventListener('visibilitychange',this.syncTimer);}
- componentDidUpdate(_p:Props,prev:State){if(prev.playing!==this.state.playing||prev.ready!==this.state.ready)this.syncTimer();}
+ componentDidUpdate(prevProps:Props,prev:State){if(prevProps.gallery!==this.props.gallery){this.setState({index:0});}if(prev.playing!==this.state.playing||prev.ready!==this.state.ready)this.syncTimer();}
  componentWillUnmount(){this.stopTimer();this.motion?.removeEventListener?.('change',this.motionChange);document.removeEventListener('visibilitychange',this.syncTimer);}
  motionChange=()=>{if(this.motion?.matches)this.setState({playing:false});};
  stopTimer=()=>{if(this.timer!==undefined){clearInterval(this.timer);this.timer=undefined;}};
  slides=()=>this.props.gallery==='boards'?boardSlides(this.props.locale):this.props.gallery==='trips'?tripSlides(this.props.locale):lessonSlides(this.props.locale);
  syncTimer=()=>{this.stopTimer();if(this.state.playing&&!document.hidden)this.timer=setInterval(()=>this.setState(s=>({index:(s.index+1)%this.slides().length})),CAROUSEL_INTERVAL);};
  move=(delta:number)=>{const total=this.slides().length;this.setState(s=>({index:(s.index+delta+total)%total,playing:false}));};
- render(){const {locale,asset}=this.props,{index,playing}=this.state,l=labels[locale],slides=this.slides(),region=this.props.gallery==='boards'?({en:'Surfboard photos',es:'Fotos de tablas de surf',fr:'Photos de planches de surf'}[locale]):this.props.gallery==='trips'?({en:'Guided surf trip photos',es:'Fotos de excursiones de surf',fr:'Photos des sorties surf'}[locale]):l.region;return <section className="lesson-carousel" aria-label={region} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();this.move(e.key==='ArrowLeft'?-1:1);}}}><div className="lesson-carousel-frame" aria-live={playing?'off':'polite'}>{slides.map((slide,i)=><div className={`lesson-slide ${(this.props.gallery==='boards'?!/board-(05|10)\.webp$/.test(slide.src):this.props.gallery==='trips'||portraitFiles.has(slide.src))?'portrait':'landscape'} ${i===index?'active':''}`} key={slide.src} aria-hidden={i!==index}><div className="lesson-slide-backdrop" aria-hidden="true" style={{backgroundImage:`url(${asset(slide.src)})`}}/><img src={asset(slide.src)} alt={slide.alt} loading={i===0?'eager':'lazy'} decoding="async"/></div>)}</div><div className="lesson-carousel-controls"><button type="button" aria-label={l.prev} onClick={()=>this.move(-1)}><ControlIcon kind="prev"/></button><span className="lesson-slide-count" aria-label={`${l.slide} ${index+1} / ${slides.length}`}>{index+1} / {slides.length}</span><button type="button" aria-label={l.next} onClick={()=>this.move(1)}><ControlIcon kind="next"/></button><button type="button" aria-label={playing?l.pause:l.play} onClick={()=>this.setState(s=>({playing:!s.playing}))}><ControlIcon kind={playing?'pause':'play'}/></button></div></section>;}
+ render(){
+  const {locale,asset}=this.props,{index,playing,ready}=this.state;
+  const l=labels[locale],slides=this.slides();
+  const region=this.props.gallery==='boards'?({en:'Surfboard photos',es:'Fotos de tablas de surf',fr:'Photos de planches de surf'}[locale]):this.props.gallery==='trips'?({en:'Guided surf trip photos',es:'Fotos de excursiones de surf',fr:'Photos des sorties surf'}[locale]):l.region;
+  const previous=(index-1+slides.length)%slides.length,next=(index+1)%slides.length;
+  return <section className="lesson-carousel" aria-label={region} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();this.move(e.key==='ArrowLeft'?-1:1);}}}>
+   <div className="lesson-carousel-frame" aria-live={playing?'off':'polite'}>
+    {slides.map((slide,i)=>{
+     // Both the foreground and blurred backdrop are deferred. A lazy img alone
+     // cannot prevent the old CSS background from downloading every slide.
+     const mounted=i===index||(ready&&(i===previous||i===next));
+     const image=responsiveImage(slide.src,asset,gallerySizes);
+     const portrait=this.props.gallery==='boards'?!/board-(05|10)\.webp$/.test(slide.src):this.props.gallery==='trips'||portraitFiles.has(slide.src);
+     return <div className={`lesson-slide ${portrait?'portrait':'landscape'} ${i===index?'active':''}`} key={slide.src} aria-hidden={i!==index}>
+      {mounted&&<>
+       <div className="lesson-slide-backdrop" aria-hidden="true"><img {...image} alt="" loading="eager" fetchPriority="low" decoding="async" style={{objectFit:'cover'}}/></div>
+       <img {...image} alt={slide.alt} loading="eager" fetchPriority={i===index?'high':'low'} decoding="async"/>
+      </>}
+     </div>;
+    })}
+   </div>
+   <div className="lesson-carousel-controls">
+    <button type="button" aria-label={l.prev} onClick={()=>this.move(-1)}><ControlIcon kind="prev"/></button>
+    <span className="lesson-slide-count" aria-label={`${l.slide} ${index+1} / ${slides.length}`}>{index+1} / {slides.length}</span>
+    <button type="button" aria-label={l.next} onClick={()=>this.move(1)}><ControlIcon kind="next"/></button>
+    <button type="button" aria-label={playing?l.pause:l.play} onClick={()=>this.setState(s=>({playing:!s.playing}))}><ControlIcon kind={playing?'pause':'play'}/></button>
+   </div>
+  </section>;
+ }
 }

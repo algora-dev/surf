@@ -1,0 +1,7 @@
+/* Scoped launch feedback. Inherits the deployed fonts and palette. */
+.enquiry-launch-feedback{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:130;width:min(420px,calc(100vw - 32px));padding:16px 20px;border:1px solid var(--slate-action);border-radius:var(--radius);background:var(--color-cream);color:var(--slate-ink);line-height:1.5}
+.enquiry-launch-feedback p{margin:0}
+.enquiry-launch-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;align-items:center}
+.enquiry-launch-actions .button{min-height:44px;padding-inline:18px}
+.enquiry-launch-actions button{font:inherit;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer;min-height:44px}
+.enquiry-launch-actions a:focus-visible,.enquiry-launch-actions button:focus-visible{outline:2px solid var(--slate-action);outline-offset:3px}

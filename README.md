@@ -1,3 +1,7 @@
+# Current production release gate (2026-12-05)
+
+Read `docs/PRODUCTION-INDEXING.md` first for the live indexing correction. It supersedes earlier indexing/deployment instructions: approved Vercel Production must pass the indexing build gate; preview and admin stay noindex. Preserve all authentication, privacy and font safeguards.
+
 # v1.5 — deployment update
 
 See [docs/ASSISTANT-PWA-V15.md](docs/ASSISTANT-PWA-V15.md) for the latest changes, security note, installable admin and acceptance tests. Existing database and env configuration are retained.

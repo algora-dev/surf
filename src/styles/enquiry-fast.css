@@ -1,0 +1,62 @@
+/* Compact public enquiry controls. Uses the existing brand palette and fonts. */
+.enquiry-fast{width:min(600px,calc(100% - 24px));max-height:min(94dvh,880px);padding:22px;overflow:auto;overscroll-behavior:contain;color:var(--slate-ink);background:var(--color-cream);scrollbar-gutter:stable}
+.enquiry-fast *{box-sizing:border-box}
+.enquiry-fast .fast-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.enquiry-fast .fast-header h2{font-size:clamp(1.65rem,5vw,2.15rem);line-height:1.05;margin:0}
+.enquiry-fast .dialog-close{position:static;display:grid;place-items:center;min-width:44px;min-height:44px;flex:0 0 44px;line-height:1;border-radius:var(--radius);font-size:30px;cursor:pointer}
+.enquiry-fast .dialog-close:hover{background:var(--color-mist)}
+.enquiry-fast .fast-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--color-mist);padding:8px 0 12px;margin-bottom:16px}
+.enquiry-fast .fast-context{font-size:13px;line-height:1.45;max-width:65%}
+.enquiry-fast .concierge-language{display:flex;gap:4px;margin:0;flex-shrink:0}
+.enquiry-fast .concierge-language button{padding:6px;min-height:40px;min-width:36px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--slate-ink);font:inherit;font-size:12px;cursor:pointer}
+.enquiry-fast .concierge-language button[aria-pressed=true]{background:var(--color-mist);border-color:var(--slate-action);font-weight:700}
+.enquiry-fast .fast-panel{display:grid;gap:14px;min-width:0}
+.enquiry-fast h3{font-size:1.3rem;line-height:1.25;margin:0}
+.enquiry-fast p{margin:0;font-size:14px;line-height:1.5}
+.enquiry-fast .fast-step-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.enquiry-fast .fast-step-title h3{min-width:0}
+.enquiry-fast .fast-progress{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.enquiry-fast .fast-policy,.enquiry-fast .fast-status{padding:10px 12px;background:var(--color-mist);border-radius:var(--radius);font-size:13px;line-height:1.5}
+.enquiry-fast .fast-policy{display:grid;gap:4px}
+.enquiry-fast .fast-hint,.enquiry-fast .fast-disclosure{font-size:12px;line-height:1.55}
+.enquiry-fast .fast-disclosure a{text-decoration:underline;text-underline-offset:2px}
+.enquiry-fast .fast-field{display:grid;gap:8px;min-width:0;margin:0;padding:0;border:0}
+.enquiry-fast fieldset legend{margin:0 0 8px;padding:0;font-size:14px;font-weight:600}
+.enquiry-fast label{display:grid;gap:6px;font-size:13px;font-weight:600;min-width:0}
+.enquiry-fast label input,.enquiry-fast label select,.enquiry-fast label textarea{min-height:44px;width:100%;min-width:0;padding:10px 12px;border:1px solid var(--color-slate);border-radius:var(--radius);background:var(--color-cream);color:var(--slate-ink);font:inherit;font-size:16px;font-weight:400;line-height:1.4}
+.enquiry-fast label textarea{resize:vertical}
+.enquiry-fast .fast-choices{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.enquiry-fast .button{padding:11px 18px;min-height:44px;white-space:normal;font-size:13px;line-height:1.35;letter-spacing:0;box-shadow:none}
+.enquiry-fast .fast-choices .button{flex:1 1 auto;padding-inline:14px}
+.enquiry-fast .button.light:not(:hover){background:var(--color-mist);color:var(--slate-ink);border-color:var(--color-slate)}
+.enquiry-fast .button.light[aria-pressed=true]:not(:hover){background:var(--slate-action);color:var(--color-cream);border-color:var(--slate-action)}
+.enquiry-fast .button.light:hover,.enquiry-fast .button:hover{background:var(--color-mist);color:var(--slate-ink);border-color:var(--slate-action)}
+.enquiry-fast .button:disabled{cursor:not-allowed;opacity:.55}
+.enquiry-fast .button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--slate-action)}
+.enquiry-fast .text-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 0;font:inherit;font-size:13px;line-height:1.4;background:transparent;color:var(--slate-ink);border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;letter-spacing:0}
+.enquiry-fast .text-link:hover{text-decoration-thickness:2px}
+.enquiry-fast .fast-inline{display:flex;align-items:center;gap:12px;font-size:12px}
+.enquiry-fast .fast-inline input{width:88px}
+.enquiry-fast .fast-service-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.enquiry-fast .fast-service-grid .button{min-height:52px;text-align:center}
+.enquiry-fast .fast-primary{width:100%}
+.enquiry-fast .fast-step-actions{display:grid;gap:2px}
+.enquiry-fast .fast-secondary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.enquiry-fast .fast-simple{justify-self:start}
+.enquiry-fast .fast-error{padding:10px 12px;border-left:3px solid var(--color-brown);background:var(--color-mist);font-size:13px}
+.enquiry-fast .fast-options,.enquiry-fast .fast-direct,.enquiry-fast .fast-faqs details{border-top:1px solid var(--color-mist)}
+.enquiry-fast summary{min-height:44px;padding:11px 0;font-size:13px;font-weight:600;line-height:1.55;cursor:pointer}
+.enquiry-fast .fast-options[open]>.fast-field{margin:8px 0 12px}
+.enquiry-fast .fast-faqs details p{padding:0 0 14px;font-size:13px}
+.enquiry-fast .fast-direct[open]>div{padding:6px 0}
+.enquiry-fast .enquiry-direct-fallback{display:grid;gap:10px}
+.enquiry-fast .enquiry-direct-fallback .button{width:100%}
+.enquiry-fast .concierge-preview{font-size:13px;line-height:1.6;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.enquiry-fast .fast-question{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.enquiry-fast .fast-question .button{align-self:stretch;padding-inline:16px}
+.enquiry-fast .concierge-messages{max-height:30dvh;min-height:0;margin:0;padding:2px}
+.enquiry-fast .fast-check{display:flex;align-items:center;gap:9px;font-weight:500;min-height:40px}
+.enquiry-fast .fast-check input{width:19px;min-height:19px;height:19px;margin:0;accent-color:var(--slate-action);flex-shrink:0}
+.enquiry-fast :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--slate-ink);outline-offset:3px}
+.enquiry-fast h3:focus{outline:none}
+@media(max-width:480px){.enquiry-fast{padding:16px;scrollbar-gutter:auto}.enquiry-fast .fast-toolbar{gap:6px;margin-bottom:14px}.enquiry-fast .fast-context{max-width:60%;font-size:12px}.enquiry-fast .fast-panel{gap:12px}.enquiry-fast .fast-choices{gap:6px}.enquiry-fast .fast-choices .button{padding-inline:12px}.enquiry-fast .fast-step-title{gap:8px}.enquiry-fast .fast-service-grid .button{padding-inline:12px}.enquiry-fast .fast-policy{font-size:12px}.enquiry-fast .fast-secondary .text-link{font-size:12px}.enquiry-fast .fast-step-title>.text-link{flex-shrink:0}}

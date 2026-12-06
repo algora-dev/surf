@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
-import {blank,normalizeDraft,missing,compatibleGroup,messageFor,ui,quickChoices} from '../src/lib/concierge.ts';
-import {statusAt,type Block,type Hours} from '../src/lib/booking.ts';
+import {createRequire} from 'node:module';
+import {readFileSync} from 'node:fs';
+import type {Block,Hours} from '../src/lib/booking.ts';
+// Match the other shared-rule tests so transitive TypeScript imports use the
+// application's normal extensionless resolution without changing app config.
+const require=createRequire(import.meta.url);
+const ts=require('typescript');
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,f);
+const {blank,normalizeDraft,missing,compatibleGroup,messageFor,ui,quickChoices}=require('../src/lib/concierge.ts');
+const {statusAt}=require('../src/lib/booking.ts');
 const draft={...blank(1),date:'2026-12-05',quantity:'2',level:'beginner',format:'shared',time:'morning',duration:'2 hours'};
 const groups=[{date:'2026-12-04',time:'09:00',spots:3,level:'beginner'},{date:'2026-12-05',spots:1,level:'beginner'},{date:'2026-12-05',spots:4,level:'advanced'},{date:'2026-12-07',spots:6,level:'beginner'}];
 assert.equal(compatibleGroup(draft,groups,'2026-12-01')?.date,'2026-12-04');

@@ -4,19 +4,27 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/check-indexing-config.cjs",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:booking": "node --experimental-strip-types --disable-warning=ExperimentalWarning tests/booking.test.mts",
     "test:concierge": "node --experimental-strip-types --disable-warning=ExperimentalWarning tests/concierge.test.mts",
-    "test": "npm run test:booking && npm run test:concierge && npm run test:admin && npm run test:mode && npm run test:efficiency && npm run test:experience && npm run test:language && npm run test:policies && npm run test:refinements",
+    "test": "npm run test:booking && npm run test:concierge && npm run test:admin && npm run test:mode && npm run test:efficiency && npm run test:experience && npm run test:language && npm run test:policies && npm run test:refinements && npm run test:business-facts && npm run test:enquiry-flow && npm run test:media && npm run test:discovery && npm run test:indexing",
     "test:admin": "node tests/admin-assistant.test.cjs",
     "test:mode": "node tests/enquiry-mode.test.cjs",
     "test:efficiency": "node tests/assistant-efficiency.test.cjs",
     "test:experience": "node tests/v16-experience.test.cjs",
     "test:language": "node tests/v17-language-trace.test.cjs",
     "test:policies": "node tests/v22-service-policies.test.cjs",
-    "test:refinements": "node tests/v26-refinements.test.cjs"
+    "test:refinements": "node tests/v26-refinements.test.cjs",
+    "test:business-facts": "node tests/backend-facts.test.cjs",
+    "test:enquiry-flow": "node tests/enquiry-flow.test.cjs",
+    "test:media": "node tests/media-delivery.test.cjs",
+    "test:discovery": "node tests/public-discovery.test.cjs",
+    "test:indexing": "node tests/indexing-policy.test.cjs",
+    "verify:indexing-config": "node scripts/check-indexing-config.cjs",
+    "verify:public": "node scripts/verify-public-pages.cjs"
   },
   "engines": {
     "node": ">=20.9.0"
