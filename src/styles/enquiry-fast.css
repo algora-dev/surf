@@ -60,3 +60,6 @@
 .enquiry-fast :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--slate-ink);outline-offset:3px}
 .enquiry-fast h3:focus{outline:none}
 @media(max-width:480px){.enquiry-fast{padding:16px;scrollbar-gutter:auto}.enquiry-fast .fast-toolbar{gap:6px;margin-bottom:14px}.enquiry-fast .fast-context{max-width:60%;font-size:12px}.enquiry-fast .fast-panel{gap:12px}.enquiry-fast .fast-choices{gap:6px}.enquiry-fast .fast-choices .button{padding-inline:12px}.enquiry-fast .fast-step-title{gap:8px}.enquiry-fast .fast-service-grid .button{padding-inline:12px}.enquiry-fast .fast-policy{font-size:12px}.enquiry-fast .fast-secondary .text-link{font-size:12px}.enquiry-fast .fast-step-title>.text-link{flex-shrink:0}}
+
+.enquiry-fast .fast-back{margin:-7px 0 12px;justify-content:flex-start;gap:6px}
+.enquiry-fast input[type=date]{appearance:auto;min-height:46px;color-scheme:light}

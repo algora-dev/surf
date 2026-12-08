@@ -4,7 +4,7 @@ const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
 const {paths,locales}=require('../src/lib/content.ts');
 const {baseUrl,indexable,pageSeo}=require('../src/lib/seo.ts');
 const {landing}=require('../src/lib/landing.ts');
-const {yogaPublication}=require('../src/lib/yoga.ts');
+const {yogaCopy,yogaImage}=require('../src/lib/yoga.ts');
 const {default:PageRoute,generateMetadata}=require('../src/app/[locale]/[[...slug]]/page.tsx');
 const root=path.resolve(__dirname,'..');
 const saved={NODE_ENV:process.env.NODE_ENV,NEXT_PUBLIC_SITE_URL:process.env.NEXT_PUBLIC_SITE_URL,SITE_INDEXABLE:process.env.SITE_INDEXABLE,VERCEL_ENV:process.env.VERCEL_ENV};
@@ -17,6 +17,7 @@ async function run(){
  process.env.VERCEL_ENV='production';assert.equal(indexable(),true);process.env.SITE_INDEXABLE='false';
  const titles=new Set();let count=0;
  for(const locale of locales){
+  assert.equal(paths[locale].yoga,'yoga-las-terrenas');
   assert.equal(landing[locale].beginner.sections.length,3,'Beginner page remains concise');
   assert.equal(landing[locale].rental.sections.length,2,'Rental page remains concise');
   for(const [page,slug] of Object.entries(paths[locale])){
@@ -37,15 +38,30 @@ async function run(){
    assert.equal(data['@context'],'https://schema.org');
    const graph=data['@graph'];assert.ok(graph.length>0);
    assert.ok(!graph.some(node=>node['@type']==='FAQPage'||node.aggregateRating),'No fabricated rich result claims');
-   if(page==='home')assert.ok(graph.some(node=>node['@id'].endsWith('/#school')));
+   if(page==='home'){
+    assert.ok(graph.some(node=>node['@id'].endsWith('/#school')));
+    assert.doesNotMatch(html,/Arantzi|Ondina/i,'Teacher names belong only on the dedicated Yoga page');
+    assert.ok(html.includes(`href="/${locale}/${paths[locale].yoga}"`),'Yoga page is linked from the homepage');
+   }
    else assert.ok(graph.some(node=>node['@type']==='BreadcrumbList'));
    if(page==='profile')assert.ok(graph.some(node=>node['@type']==='ProfilePage'&&node.mainEntity['@id'].endsWith('/#cristian-padilla')));
    if(page==='surfSpots')assert.ok(graph.some(node=>node['@type']==='Article'&&node.author['@id'].endsWith('/#cristian-padilla')));
+   if(page==='yoga'){
+    assert.equal(meta.title,yogaCopy[locale].seoTitle+' | Península');
+    assert.match(meta.title,/Las Terrenas/);assert.match(meta.title,/Samaná/);
+    assert.equal(meta.openGraph.images[0].url,yogaImage);
+    assert.match(html,/Arantzi/);assert.match(html,/Ondina/);
+    assert.ok(html.includes('https://wa.me/18295865262?text='),'Direct contact with Cristian is available');
+    const yogaNode=graph.find(node=>node['@type']==='WebPage');
+    assert.ok(yogaNode);assert.equal(yogaNode.url,'https://www.peninsulasurfschool.com'+pathname);
+    assert.equal(yogaNode.inLanguage,locale);
+    assert.deepEqual(yogaNode.about.map(item=>item.name),['Yoga','Las Terrenas','Samaná Peninsula']);
+    assert.ok(!graph.some(node=>['YogaStudio','Event','Course','Offer'].includes(node['@type'])),'No unconfirmed yoga venue, timetable or offer is asserted');
+   }
    count++;
   }
  }
- assert.equal(yogaPublication.status,'awaiting_teacher_information');assert.ok(!('yoga' in paths.en));
- assert.equal(count,33);
+ assert.equal(count,36);
  console.log(`Public discovery: ${count} localized pages, preview/production indexing gates, canonical/alternate URLs, linked structured data, local assets and compact content passed.`);
 }
 run().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>{for(const[key,value]of Object.entries(saved)){if(value===undefined)delete process.env[key];else process.env[key]=value;}});

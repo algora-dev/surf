@@ -23,6 +23,24 @@ assert.equal(flow.localDate(1,new Date('2026-12-05T02:30:00Z')),'2026-12-05');
 assert.equal(flow.localDate(1,new Date('2026-12-31T23:30:00Z')),'2027-01-01');
 assert.equal(flow.localDate(1,new Date('2028-02-28T20:00:00Z')),'2028-02-29');
 
+// The calendar accepts real ISO dates only; legacy prose/ranges stay outside its value.
+assert.equal(flow.calendarDateValue('2028-02-29'),'2028-02-29');
+for(const value of ['2027-02-29','2027-04-31','2027-13-01','Flexible','next week','2027-01-08..2027-01-10',''])assert.equal(flow.calendarDateValue(value),'');
+assert.equal(flow.calendarDateValue('2027-01-08'),'2027-01-08');
+const chosenDate={...blank(1),date:'2027-01-08',quantity:'2',level:'beginner'};
+const wrongHelp={...chosenDate,date:'2027-02-09',time:'Morning'};
+const mergedHelp=flow.mergeHelpDraft('en',chosenDate,wrongHelp,true);
+assert.equal(mergedHelp.date,chosenDate.date,'A visitor-selected date cannot be overwritten by optional AI help');
+assert.equal(mergedHelp.time,'Morning','Other legitimate help details remain available');
+assert.equal(flow.mergeHelpDraft('en',chosenDate,wrongHelp,false).date,wrongHelp.date,'Help can still fill dates before the visitor selects one');
+assert.equal(flow.mergeHelpDraft('en',{...chosenDate,date:'Flexible'},wrongHelp,true).date,'Flexible');
+assert.equal(flow.mergeHelpDraft('en',{...chosenDate,date:''},wrongHelp,true).date,wrongHelp.date,'A cleared date does not block new details');
+assert.equal(wrongHelp.date,'2027-02-09','Merging must not mutate the server response');
+for(const service of [1,2,3,4,5,6]){
+ const steps=flow.flowSteps(service);
+ assert.equal(flow.previousStep(service,'review'),steps[steps.length-2],'Back from review returns to the last question');
+}
+
 // Default duration and corrections survive only where field meanings stay the same.
 assert.equal(flow.draftForService('en',1).duration,'2 hours');
 assert.equal(flow.draftForService('es',2).duration,'2 horas');

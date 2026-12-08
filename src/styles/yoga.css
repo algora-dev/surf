@@ -1,0 +1,57 @@
+/* Scoped additions. Inherit Ron's installed fonts and the approved palette. */
+.home-coast.home-with-yoga{padding-block:30px}
+.home-with-yoga .home-coast-grid{align-items:stretch;gap:28px}
+.home-place-card{min-width:0;display:flex;flex-direction:column;gap:16px}
+.home-with-yoga .home-coast-photo img{height:190px;display:block}
+.home-with-yoga .home-yoga-photo img{object-position:50% 30%}
+.home-with-yoga .home-coast-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:12px}
+.home-with-yoga .home-coast-copy h3{font-size:clamp(24px,2.4vw,32px);line-height:1.16}
+.home-with-yoga .home-coast-copy p{max-width:55ch;line-height:1.6}
+.home-with-yoga .home-coast-copy .button{margin-top:auto}
+.home-with-yoga .home-coast-copy .button,.yoga-page .button{min-height:46px;padding:13px 22px;text-align:center;line-height:1.4;white-space:normal;max-width:100%}
+.yoga-page{color:var(--slate-ink)}
+.yoga-hero{padding:112px 0 40px;background:var(--color-mist)}
+.yoga-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,70px);align-items:center}
+.yoga-hero-copy{display:grid;justify-items:start;gap:18px}
+.yoga-breadcrumb{font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.yoga-hero h1{font-size:clamp(34px,4.8vw,62px);line-height:1.08;letter-spacing:-.02em;max-width:14ch;overflow-wrap:normal}
+.yoga-lede{font-size:clamp(16px,1.5vw,18px);line-height:1.65;max-width:48ch}
+.yoga-hero-photo{width:100%;height:390px;object-fit:cover;object-position:50% 35%;border-radius:var(--radius);display:block}
+.yoga-teachers{padding-block:40px}
+.yoga-page h2{font-size:clamp(28px,3.1vw,40px);line-height:1.18}
+.yoga-teachers>h2{text-align:center;margin-bottom:24px}
+.yoga-teacher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:790px;margin-inline:auto}
+.yoga-teacher{margin:0;background:var(--color-mist);border-radius:var(--radius);overflow:hidden}
+.yoga-teacher-photo{height:360px;display:flex;justify-content:center;align-items:center;background:var(--color-mist)}
+.yoga-teacher img{display:block;width:100%;height:100%;object-fit:contain}
+.yoga-teacher figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 20px}
+.yoga-teacher h3{font-size:28px;line-height:1.2}.yoga-teacher figcaption>span{font-size:13px}
+.yoga-local{background:var(--color-mist);padding-block:34px}
+.yoga-local-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(26px,6vw,75px);align-items:center}
+.yoga-local-grid>div{display:grid;justify-items:start;gap:18px}
+.yoga-local p,.yoga-faq p{line-height:1.7}
+.yoga-local .text-link{font-size:15px;text-decoration:underline;text-underline-offset:4px;line-height:1.5}
+.yoga-plan{border-left:1px solid var(--slate-action);padding-left:clamp(24px,4vw,48px)}
+.yoga-faq{padding-block:40px;display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(24px,5vw,70px)}
+.yoga-faq details{border-bottom:1px solid var(--color-mist)}
+.yoga-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:56px;padding:15px 0;font-weight:600;line-height:1.45}
+.yoga-faq summary::-webkit-details-marker{display:none}
+.yoga-faq summary span{font-size:24px;font-weight:400;flex:none}
+.yoga-faq details[open] summary span{transform:rotate(45deg)}
+.yoga-faq details p{padding-bottom:18px;max-width:62ch}
+.yoga-contact{background:var(--slate-action);color:var(--color-cream);padding:36px 0;text-align:center}
+.yoga-contact h2{color:inherit}.yoga-contact p{margin:14px auto 22px}
+.yoga-contact-actions{display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap}
+.yoga-contact .button.light{background:var(--color-cream);color:var(--slate-ink)}
+.yoga-contact .button.light:hover{background:var(--color-mist)}
+.yoga-email{text-decoration:underline;text-underline-offset:5px}
+.yoga-contact a:focus-visible{outline-color:var(--color-cream)}
+@media(max-width:760px){
+ .home-with-yoga .home-coast-grid{gap:26px}.home-with-yoga .home-coast-photo img{height:160px}.home-with-yoga .home-coast-copy .button{width:100%}
+ .yoga-hero{padding-top:100px;padding-bottom:28px}.yoga-hero-grid,.yoga-local-grid,.yoga-faq{grid-template-columns:1fr}.yoga-hero h1{font-size:clamp(34px,8.5vw,50px);max-width:17ch}.yoga-hero-photo{height:260px;object-position:50% 38%}
+ .yoga-teachers,.yoga-faq{padding-block:30px}.yoga-plan{border-left:0;border-top:1px solid var(--slate-action);padding:24px 0 0}.yoga-faq{gap:18px}
+ .yoga-teacher-grid{gap:14px}.yoga-teacher-photo{height:260px}.yoga-teacher figcaption{display:grid;gap:4px;padding:14px}.yoga-teacher h3{font-size:25px}
+}
+@media(max-width:460px){.yoga-teacher-photo{height:240px}.yoga-teacher figcaption>span{font-size:12px}.yoga-contact-actions{flex-direction:column;gap:18px}}
+
+.yoga-page a>svg,.home-with-yoga .button>svg{flex:none}.yoga-page .yoga-email{display:inline-flex;align-items:center;gap:8px}

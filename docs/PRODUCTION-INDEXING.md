@@ -23,7 +23,7 @@ Keep existing credentials and real business settings unchanged. For Preview and 
 
 `src/lib/publication.ts` centralizes the policy. The approved canonical origin is `https://www.peninsulasurfschool.com`. A missing origin in Vercel Production falls back to that exact origin; a supplied invalid or different origin fails closed. Vercel Production is indexable by default if the flag is unset or explicitly true. A stale false or invalid flag blocks the production build in both the npm prebuild and Next build-phase config. Preview/development/unknown Vercel environments remain noindex regardless of the flag. Non-Vercel production requires explicit true and the approved origin. Keep any nonpublic deployments access-protected; noindex is not authentication.
 
-The shared policy drives metadata for every registered localized page and `robots.txt`/sitemap generation. In a successful production build, public pages have `index, follow`, the sitemap lists all 33 registered URLs, and robots.txt advertises the sitemap and permits crawling of public pages. The admin page remains noindex/nofollow, APIs remain excluded from crawling and authentication is unchanged. The unpublished Yoga page is still excluded. Do not add a broad `X-Robots-Tag: index` header to override privacy controls; it cannot override a more restrictive noindex directive.
+The shared policy drives metadata for every registered localized page and `robots.txt`/sitemap generation. In a successful production build, public pages have `index, follow`, the sitemap lists all 36 registered URLs, and robots.txt advertises the sitemap and permits crawling of public pages. The admin page remains noindex/nofollow, APIs remain excluded from crawling and authentication is unchanged. The owner-approved Yoga page is included at `/en/yoga-las-terrenas`, `/es/yoga-las-terrenas` and `/fr/yoga-las-terrenas`. These URLs become eligible under the same production policy after this update is deployed; preview remains noindex. Do not add a broad `X-Robots-Tag: index` header to override privacy controls; it cannot override a more restrictive noindex directive.
 
 ## Release checks
 
@@ -43,7 +43,7 @@ On a protected preview, run the same verifier with the preview URL and `preview`
 ## Search Console after passing
 
 1. Use URL Inspection → Test live URL on `/en`, the new surf guide, Cristian's profile, and one Spanish and French page. Confirm HTTP success, crawl allowed, indexing allowed, correct declared canonical.
-2. Submit `https://www.peninsulasurfschool.com/sitemap.xml` in Sitemaps; ensure 33 discovered URLs after the updated build. The current older build may have fewer pages.
-3. Request indexing for priority pages after deployment. Google chooses whether and when to index. Do not repeatedly submit failing URLs or request indexing for Yoga/admin/preview.
+2. Submit `https://www.peninsulasurfschool.com/sitemap.xml` in Sitemaps; ensure 36 discovered URLs after the updated build. The current older build may have fewer pages.
+3. Request indexing for priority pages after deployment. Google chooses whether and when to index. Do not repeatedly submit failing URLs or request indexing for admin/preview. Request the three Yoga URLs only after Ron deploys the page and the live URL test passes.
 
 References: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag ; https://developers.google.com/search/docs/crawling-indexing/block-indexing ; https://vercel.com/docs/headers/response-headers

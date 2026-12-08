@@ -5,6 +5,7 @@ import {locales,type Locale} from '../../lib/content';
 import '../../styles/brand.css';
 import '../../styles/globals.css';
 import '../../styles/local-guide.css';
+import '../../styles/yoga.css';
 import '../../styles/enquiry-fast.css';
 import '../../styles/enquiry-launch.css';
 export function generateStaticParams(){return locales.map(locale=>({locale}));}

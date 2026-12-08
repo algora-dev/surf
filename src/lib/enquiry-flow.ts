@@ -63,6 +63,18 @@ export function localDate(offset=0,now=new Date()):string {
   const d=new Date(`${parts.year}-${parts.month}-${parts.day}T12:00:00Z`);d.setUTCDate(d.getUTCDate()+offset);
   return d.toISOString().slice(0,10);
 }
+// Only complete, real ISO days can be passed to a native date control.
+// Rough dates from existing drafts remain intact and are displayed alongside it.
+export function calendarDateValue(value:string):string {
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return '';
+  const date=new Date(value+'T12:00:00Z');
+  return Number.isNaN(date.valueOf())||date.toISOString().slice(0,10)!==value?'':value;
+}
+// A date explicitly chosen by a visitor is authoritative across optional AI help.
+export function mergeHelpDraft(locale:Locale,current:Draft,incoming:unknown,dateSelected:boolean):Draft {
+  const next=applyLessonDefault(locale,normalizeDraft(incoming));
+  return dateSelected&&current.date?{...next,date:current.date}:next;
+}
 export function getPurchaseKind(details:string):PurchaseKind|'' {
   for(const values of Object.values(purchaseKinds))for(const key of ['stock','custom','repair'] as PurchaseKind[]){
     if(details===values[key]||details.startsWith(values[key]+' – '))return key;

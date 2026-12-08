@@ -36,7 +36,7 @@ const cases=[
 function setEnv(env){for(const k of keys){if(env[k]===undefined)delete process.env[k];else process.env[k]=env[k];}}
 async function run(){try{
  const expected=locales.flatMap(l=>Object.keys(paths[l]).map(p=>PRODUCTION_ORIGIN+urlPath(l,p))).sort();
- assert.equal(expected.length,33);assert.equal(new Set(expected).size,33);
+ assert.equal(expected.length,36);assert.equal(new Set(expected).size,36);
  for(const [label,env,allowed] of cases){
   setEnv(env);assert.equal(publicationSettings(env).indexable,allowed,label);assert.equal(indexable(),allowed,label);
   const sm=sitemap(),r=robots();assert.equal(r.rules.allow,'/',label);assert.ok(r.rules.disallow.includes('/api/'),label);
@@ -48,14 +48,14 @@ async function run(){try{
    assert.deepEqual(meta.robots,{index:allowed,follow:allowed},label+' '+l+'/'+p);
    if(allowed){assert.equal(meta.metadataBase.origin,PRODUCTION_ORIGIN);assert.equal(meta.alternates.canonical,urlPath(l,p));}
   }
-  console.log('PASS '+label+' (33 metadata results)');
+  console.log('PASS '+label+' (36 metadata results)');
  }
  for(const [label,env,code] of [['prod valid',live,0],['prod stale false',{...live,SITE_INDEXABLE:'false'},1],['prod bad origin',{...live,NEXT_PUBLIC_SITE_URL:'https://example.com'},1],['preview remains protected',{...live,VERCEL_ENV:'preview',SITE_INDEXABLE:'false'},0]]){
   setEnv(env);const result=spawnSync(process.execPath,[path.resolve(__dirname,'../scripts/check-indexing-config.cjs')],{encoding:'utf8',env:process.env});assert.equal(result.status,code,label+' '+result.stderr);console.log('PASS prebuild '+label);if(code===1)assert.throws(()=>nextConfig('phase-production-build'),/Production indexing is blocked/);else assert.ok(nextConfig('phase-production-build'));console.log('PASS Next build gate '+label);
  }
  const page=fs.readFileSync(path.resolve(__dirname,'../src/app/[locale]/[[...slug]]/page.tsx'),'utf8');assert.ok(page.includes('robots:{index:indexable(),follow:indexable()}'));
  const admin=fs.readFileSync(path.resolve(__dirname,'../src/app/(root)/admin/page.tsx'),'utf8');assert.ok(admin.includes('robots:{index:false,follow:false}'));
- assert.ok(!('yoga' in paths.en));console.log('PASS shared metadata wiring, admin noindex, unpublished Yoga excluded');
- console.log(`${cases.length} publication scenarios, 4 prebuild scenarios, and 33 canonical sitemap URLs passed.`);
+ for(const locale of locales)assert.equal(paths[locale].yoga,'yoga-las-terrenas');console.log('PASS shared metadata wiring, admin noindex, Yoga included in every locale');
+ console.log(`${cases.length} publication scenarios, 4 prebuild scenarios, and 36 canonical sitemap URLs passed.`);
 }finally{setEnv(saved);}}
 run().catch(error=>{console.error(error);process.exitCode=1;});
