@@ -3,6 +3,7 @@ import {school, type Locale} from './content';
 // Owner-supplied names and photographs; Cristian confirms class details.
 // Do not infer teaching styles, qualifications, venues, prices or schedules.
 export const yogaImage='/media/yoga/yoga-las-terrenas.webp';
+export const yogaHomeImage='/media/yoga/yoga-home.webp';
 export const yogaTeachers=[
  {name:'Arantzi',image:'/media/yoga/arantzi.webp',width:619,height:1100},
  {name:'Ondina',image:'/media/yoga/ondina.webp',width:733,height:1100},
@@ -23,7 +24,7 @@ export const yogaCopy:Record<Locale,YogaCopy>={
   intro:'Make space for yoga during your stay on the Samaná Peninsula in the Dominican Republic. Meet our local teachers and ask Cristian about yoga classes for your dates and experience.',
   homeTitle:'Yoga in Las Terrenas',
   homeText:'Make time to move, breathe and unwind during your stay on the Samaná Peninsula. Explore local yoga options and plan a session around your visit.',
-  homeCta:'Explore yoga in Las Terrenas',imageAlt:'A group practising yoga in an open, plant-filled space',cta:'Ask Cristian about yoga',
+  homeCta:'Explore yoga in Las Terrenas',imageAlt:'A yoga teacher in pink seated on a mat facing students lying down',cta:'Ask Cristian about yoga',
   teachersTitle:'Meet your yoga teachers',teacherRole:'Yoga teacher',teacherAlt:name=>`Yoga session with ${name}`,
   localTitle:'Yoga during your stay in Samaná',
   localText:'Las Terrenas is a coastal town on the Samaná Peninsula, with Playa Bonita and Cosón nearby. Make room for yoga alongside beach days, time in town or a surf session.',
@@ -46,7 +47,7 @@ export const yogaCopy:Record<Locale,YogaCopy>={
   intro:'Dedica un momento al yoga durante tu estancia en la península de Samaná, República Dominicana. Conoce a nuestras profesoras y consulta con Cristian las clases para tus fechas y experiencia.',
   homeTitle:'Yoga en Las Terrenas',
   homeText:'Muévete, respira y desconecta durante tu estancia en la península de Samaná. Descubre las opciones de yoga y organiza una sesión durante tu visita.',
-  homeCta:'Descubre el yoga en Las Terrenas',imageAlt:'Un grupo practicando yoga en un espacio abierto con plantas',cta:'Consulta con Cristian sobre yoga',
+  homeCta:'Descubre el yoga en Las Terrenas',imageAlt:'Una profesora de yoga de rosa sentada en una estera frente a alumnos tumbados',cta:'Consulta con Cristian sobre yoga',
   teachersTitle:'Conoce a tus profesoras de yoga',teacherRole:'Profesora de yoga',teacherAlt:name=>`Sesión de yoga con ${name}`,
   localTitle:'Yoga durante tu estancia en Samaná',
   localText:'Las Terrenas es un pueblo costero de la península de Samaná, cerca de Playa Bonita y Cosón. Combina el yoga con días de playa, paseos por el pueblo o una sesión de surf.',
@@ -69,7 +70,7 @@ export const yogaCopy:Record<Locale,YogaCopy>={
   intro:'Accordez-vous un moment de yoga pendant votre séjour sur la péninsule de Samaná, en République dominicaine. Découvrez nos professeures et contactez Cristian pour les cours adaptés à vos dates et à votre expérience.',
   homeTitle:'Yoga à Las Terrenas',
   homeText:'Prenez le temps de bouger, de respirer et de vous détendre sur la péninsule de Samaná. Découvrez les possibilités de yoga et prévoyez une séance pendant votre séjour.',
-  homeCta:'Découvrir le yoga à Las Terrenas',imageAlt:'Un groupe pratiquant le yoga dans un espace ouvert entouré de plantes',cta:'Parler de yoga avec Cristian',
+  homeCta:'Découvrir le yoga à Las Terrenas',imageAlt:'Une professeure de yoga en rose assise sur un tapis face à des élèves allongés',cta:'Parler de yoga avec Cristian',
   teachersTitle:'Rencontrez vos professeures de yoga',teacherRole:'Professeure de yoga',teacherAlt:name=>`Séance de yoga avec ${name}`,
   localTitle:'Le yoga pendant votre séjour à Samaná',
   localText:'Las Terrenas est une ville côtière de la péninsule de Samaná, près de Playa Bonita et de Cosón. Faites une place au yoga entre vos journées à la plage, vos balades en ville et vos sessions de surf.',
