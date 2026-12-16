@@ -32,7 +32,9 @@ const req=(body,cookie='token')=>new NextRequest('https://test.invalid/api/admin
  assert.match(dbCalls[0].url,/push_subscriptions\?on_conflict=endpoint/);
  const stored=JSON.parse(dbCalls[0].body);
  assert.equal(stored.endpoint,good.endpoint);
- assert.equal(stored.keys.auth,good.keys.auth);
+ assert.equal(stored.p256dh,good.keys.p256dh);
+ assert.equal(stored.auth,good.keys.auth);
+ assert.ok(!stored.keys,'row shape must be flat columns, not the browser keys object');
  dbCalls=[];
  const bad=await adminRoute.POST(req({action:'pushSubscribe',subscription:{endpoint:'not-a-url',keys:good.keys}}));
  assert.equal(bad.status,400);
