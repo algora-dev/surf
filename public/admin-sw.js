@@ -1,6 +1,23 @@
 // Network-only for the private app. No cached calendar, enquiries, credentials or API responses.
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('push',event=>{
+ let d={};
+ try{d=event.data?event.data.json():{}}catch{}
+ const title=(d&&typeof d.title==='string'&&d.title)?d.title:'Península';
+ const body=(d&&typeof d.body==='string'&&d.body)?d.body:'Nueva consulta de surf';
+ const tag=(d&&typeof d.tag==='string'&&d.tag)?d.tag:'enquiry';
+ const url=(d&&typeof d.url==='string'&&d.url.startsWith('/'))?d.url:'/admin';
+ event.waitUntil(self.registration.showNotification(title,{body,tag,renotify:true,badge:'/brand/logos/icon-slate.png',icon:'/brand/logos/icon-slate.png',data:{url},lang:'es'}));
+});
+self.addEventListener('notificationclick',event=>{
+ event.notification.close();
+ const url=(event.notification.data&&event.notification.data.url)||'/admin';
+ event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{
+  for(const c of list){try{if(new URL(c.url).pathname==='/admin')return c.focus()}catch{}}
+  return self.clients.openWindow(url);
+ }));
+});
 self.addEventListener('fetch',event=>{
  const u=new URL(event.request.url);
  if(event.request.mode!=='navigate'||u.origin!==self.location.origin||u.pathname!=='/admin')return;
