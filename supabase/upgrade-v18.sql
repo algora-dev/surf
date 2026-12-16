@@ -1,5 +1,6 @@
 -- Web Push notifications for the admin panel. Additive; apply before deploy.
 -- VAPID keys: env vars (VAPID_PUBLIC_KEY/VAPID_PRIVATE_KEY/VAPID_SUBJECT) take precedence; the push_config row below is the fallback so no dashboard env change is required.
+-- Key format: web-push/browser RAW forms (public = base64url of the 65-byte uncompressed P-256 point, private = base64url of the 32-byte scalar). DER/SPKI forms are REJECTED by PushManager.subscribe.
 begin;
 create table if not exists public.push_config (
  id integer primary key check(id=1),
@@ -16,6 +17,6 @@ alter table public.push_config enable row level security;
 alter table public.push_subscriptions enable row level security;
 revoke all on public.push_config,public.push_subscriptions from anon,authenticated;
 grant all on public.push_config,public.push_subscriptions to service_role;
-insert into public.push_config(id,public_key,private_key) values (1,'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEuNfmoYkYL4axUh-P1T2qkV4cfJQ-4spvQ_4Y4VPSdL95M2AH_U1pKuMG8Mjsbu9aiRYbQLHrf-MeIRF-0-m9Bg','MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg0tWiPQFO9tcU7-ZAB48TqaNGTBOKYJUDNxpcBJj5VQihRANCAAS41-ahiRgvhrFSH4_VPaqRXhx8lD7iym9D_hjhU9J0v3kzYAf9TWkq4wbwyOxu71qJFhtAset_4x4hEX7T6b0G')
- on conflict (id) do nothing;
+insert into public.push_config(id,public_key,private_key) values (1,'BLjX5qGJGC-GsVIfj9U9qpFeHHyUPuLKb0P-GOFT0nS_eTNgB_1NaSrjBvDI7G7vWokWG0Cx63_jHiERftPpvQY','0tWiPQFO9tcU7-ZAB48TqaNGTBOKYJUDNxpcBJj5VQg')
+ on conflict (id) do update set public_key=excluded.public_key,private_key=excluded.private_key,updated_at=now();
 commit;

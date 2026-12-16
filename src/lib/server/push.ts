@@ -3,11 +3,11 @@ import {db} from './db';
 import {type PushPayload} from '../push-subscription';
 type ConfigRow={public_key:string;private_key:string};
 type SubRow={endpoint:string;p256dh:string;auth:string};
-let cache:ConfigRow|false|null=null;
+let cache:ConfigRow|false|null=null;let cacheAt=0;const cacheTtlMs=5*60*1000;
 async function config():Promise<ConfigRow|null>{
  const envPub=process.env.VAPID_PUBLIC_KEY,envPriv=process.env.VAPID_PRIVATE_KEY;
  if(envPub&&envPriv)return {public_key:envPub,private_key:envPriv};
- if(cache===null){try{const rows=await db<ConfigRow[]>('push_config?id=eq.1&select=public_key,private_key');cache=rows[0]??false}catch{cache=false}}
+ if(cache===null||Date.now()-cacheAt>cacheTtlMs){try{const rows=await db<ConfigRow[]>('push_config?id=eq.1&select=public_key,private_key');cache=rows[0]??false}catch{cache=false}cacheAt=Date.now()}
  return cache||null;}
 export async function pushPublicKey():Promise<string|null>{return (await config())?.public_key??null}
 export async function sendPushToAll(payload:PushPayload):Promise<number>{
