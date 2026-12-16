@@ -1,7 +1,8 @@
 const assert=require('node:assert/strict');const fs=require('node:fs');const ts=require('typescript');
 require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,f);
 const {validPushSubscription,urlB64ToUint8Array}=require('../src/lib/push-subscription.ts');
-const good={endpoint:'https://fcm.googleapis.com/fcm/send/dQw4w9WgXcQabcdefghijklmnop',keys:{p256dh:'BEX7v7sC0dGJfb1XbdzOoNrbZNE8frG3fDQu9pbVbDZ4PZHVjNmJf5wYg5gV1vOwPq7VcXmY0bSgR8i3Zk1fO4',auth:'aBcDeFgHiJkLmNoPqRsTuV'}};
+const good={endpoint:'https://fcm.googleapis.com/fcm/send/dQw4w9WgXcQ:APA91bG-abcdefghijklmnop',keys:{p256dh:'BEX7v7sC0dGJfb1XbdzOoNrbZNE8frG3fDQu9pbVbDZ4PZHVjNmJf5wYg5gV1vOwPq7VcXmY0bSgR8i3Zk1fO4',auth:'aBcDeFgHiJkLmNoPqRsTuV'}};
+// real FCM endpoints contain ':' in the path token; the validator must accept them.
 assert.ok(validPushSubscription(good));
 assert.deepEqual(validPushSubscription(good),{endpoint:good.endpoint,keys:{p256dh:good.keys.p256dh,auth:good.keys.auth}});
 assert.equal(validPushSubscription(null),null);

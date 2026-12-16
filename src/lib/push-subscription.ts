@@ -8,7 +8,7 @@ export function validPushSubscription(value:unknown):PushSubscriptionJSON|null{
  const endpoint=typeof v.endpoint==='string'?v.endpoint:'';
  const p256dh=typeof keys?.p256dh==='string'?keys.p256dh:'';
  const auth=typeof keys?.auth==='string'?keys.auth:'';
- if(!/^https:\/\/[a-z0-9.-]{3,}(:\d+)?(\/[a-z0-9_\-./%]*)?$/i.test(endpoint)||endpoint.length>500)return null;
+ if(!/^https:\/\/[a-z0-9.-]{3,}(:\d+)?(\/[a-z0-9_\-./%:~]*)?$/i.test(endpoint)||endpoint.length>500)return null;
  if(!b64url.test(p256dh)||p256dh.length<40||p256dh.length>200)return null;
  if(!b64url.test(auth)||auth.length<10||auth.length>120)return null;
  return {endpoint,keys:{p256dh,auth}};}
