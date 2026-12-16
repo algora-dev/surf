@@ -216,7 +216,7 @@ export async function POST(req:NextRequest){
    const fullBody={
     reminders_enabled:b.reminders_enabled===true,
     default_reminder_minutes:mins,
-    whatsapp_alerts:false,
+    whatsapp_alerts:b.whatsapp_alerts===true,
     daily_summary:b.daily_summary===true,
     push_whatsapp_enquiries:b.push_whatsapp_enquiries!==false,
     push_email_enquiries:b.push_email_enquiries!==false,
@@ -225,7 +225,7 @@ export async function POST(req:NextRequest){
    try{
     await db('business_settings?id=eq.1',{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(fullBody)});
    }catch{
-    await db('business_settings?id=eq.1',{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({reminders_enabled:fullBody.reminders_enabled,default_reminder_minutes:mins,whatsapp_alerts:false,daily_summary:fullBody.daily_summary})});
+    await db('business_settings?id=eq.1',{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({reminders_enabled:fullBody.reminders_enabled,default_reminder_minutes:mins,whatsapp_alerts:b.whatsapp_alerts===true,daily_summary:fullBody.daily_summary})});
    }
   }else if(b.action==='block'){
    if(!kinds.includes(b.kind))throw new HttpError(400,'Invalid event type');

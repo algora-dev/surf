@@ -101,7 +101,6 @@ export default function AdminPush({locale='es',busy=false,publicKey,rules,action
   const next:NotificationRules={
    ...rules,
    ...patch,
-   whatsapp_alerts:false,
    notification_locale:locale
   };
   try{
@@ -112,6 +111,7 @@ export default function AdminPush({locale='es',busy=false,publicKey,rules,action
     daily_summary:next.daily_summary,
     push_whatsapp_enquiries:next.push_whatsapp_enquiries,
     push_email_enquiries:next.push_email_enquiries,
+    whatsapp_alerts:next.whatsapp_alerts,
     notification_locale:locale
    })){
     setSaved(en?'Saved':'Guardado');
@@ -204,6 +204,13 @@ export default function AdminPush({locale='es',busy=false,publicKey,rules,action
     checked={rules.push_email_enquiries}
     disabled={busy||working}
     onChange={v=>void updateRules({push_email_enquiries:v})}
+   />
+   <ToggleRow
+    label={en?'Email alerts':'Avisos por correo'}
+    hint={en?'Also email you when a WhatsApp enquiry is prepared':'Enviarte también un correo cuando se prepare una consulta por WhatsApp'}
+    checked={rules.whatsapp_alerts}
+    disabled={busy||working}
+    onChange={v=>void updateRules({whatsapp_alerts:v})}
    />
    <ToggleRow
     label={en?'Class & rental reminders':'Recordatorios de clases y alquileres'}

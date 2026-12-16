@@ -2,6 +2,7 @@ import {rentalDurationError} from '../../../lib/concierge';
 import {defaultNotificationRules,enquiryPushEnabled,enquiryPushPayload} from '../../../lib/notification-rules';
 import {requireSmartEnquiries} from '../../../lib/server/enquiry-mode';
 import {readNotificationRules} from '../../../lib/server/notification-rules';
+import {notifyOwner} from '../../../lib/server/notify';
 import {sendPushToAll} from '../../../lib/server/push';
 import {createHmac} from 'node:crypto';
 import {availability,clean,db,env,HttpError,jsonError,requireOrigin} from '../../../lib/server/db';
@@ -29,6 +30,7 @@ export async function POST(req:Request){
   if(!result)throw new HttpError(429,'Too many requests');
   let status='unknown';
   try{status=await availability()}catch{}
+  await notifyOwner();
   let rules=defaultNotificationRules;
   try{rules=await readNotificationRules()}catch{}
   if(enquiryPushEnabled('legacy',rules)){

@@ -3,6 +3,7 @@ import {readNotificationRules} from '../../../../lib/server/notification-rules';
 import {defaultNotificationRules,enquiryPushEnabled,enquiryPushPayload} from '../../../../lib/notification-rules';
 import {sendPushToAll} from '../../../../lib/server/push';
 import {deliverEnquiryEmail,type EmailState} from '../../../../lib/server/enquiry-email';
+import {notifyOwner} from '../../../../lib/server/notify';
 import {requireSmartEnquiries} from '../../../../lib/server/enquiry-mode';
 import {createHmac} from 'node:crypto';
 import {availability,clean,db,env,HttpError,jsonError,requireOrigin} from '../../../../lib/server/db';
@@ -68,6 +69,9 @@ export async function POST(req:Request){
    if(enquiryPushEnabled(b.channel,rules)){
     await sendPushToAll(enquiryPushPayload(b.channel,rules.notification_locale,saved.id));
    }
+   // Email alert trail: inbox always; prepared WhatsApp enquiries when email alerts are on.
+   if(b.channel==='inbox')await notifyOwner();
+   else if(b.channel==='whatsapp'&&rules.whatsapp_alerts)await notifyOwner();
   }
   trace('saved',{created:saved.created,channel:b.channel,emailState,status,reference:b.request_id.slice(0,12)},{draft,extra});
   return Response.json({id:saved.id,status:['available','lesson','rental','rest','weekend','busy','travel','off'].includes(status)?status:'unknown',message,emailState},{status:201,headers:{'Cache-Control':'no-store'}});
