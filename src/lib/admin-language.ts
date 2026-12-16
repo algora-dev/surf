@@ -4,6 +4,7 @@ const english:Record<string,string>={
   "También puedes escribir «Sí» o «Confirmar».":"You can also type ‘Yes’ or ‘Confirm’.",
   "Disponible": "Available",
   "Clase de surf": "Surf lesson",
+  "Alquiler de tabla": "Board rental",
   "Descanso": "Rest",
   "Viaje": "Travelling",
   "No disponible": "Unavailable",
@@ -185,7 +186,8 @@ const english:Record<string,string>={
   "2 horas": "2 hours",
   "Solo datos ficticios": "Fictional data only",
   "Consulta de ejemplo: 2 personas, principiantes, interesados en una clase grupal.": "Example enquiry: 2 beginners interested in a group lesson.",
-  "evento(s).": "event(s)."
+  "evento(s).": "event(s).",
+  "La reserva vinculada debe seguir siendo una clase o alquiler.": "A linked booking must remain a lesson or rental."
 };
 // Keep the original keys stable for error translation, but prefer everyday Dominican Spanish in the interface.
 const spanish:Record<string,string>={
