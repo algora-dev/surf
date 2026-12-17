@@ -112,15 +112,27 @@ async function completePasswordReset(rawToken:unknown,rawRefresh:unknown,rawPass
  const resetToken=typeof rawResetToken==='string'?rawResetToken.trim():'';
  if(resetToken){
   // Email reset link path: exchange the recovery token for a session server-side
-  // (GoTrue returns JSON instead of redirecting when Accept: application/json).
+  // (GoTrue answers with a JSON session body or a 303 redirect fragment).
   if(!/^[a-f0-9]{16,200}$/i.test(resetToken))throw new HttpError(401,'El enlace de recuperación venció. Pide uno nuevo.');
   const v=await fetch(`${e.url}/auth/v1/verify?token=${encodeURIComponent(resetToken)}&type=recovery`,{headers:{apikey:e.secret,Authorization:`Bearer ${e.secret}`,Accept:'application/json'},cache:'no-store',redirect:'manual'});
   if(v.status!==200&&v.status!==303)throw new HttpError(401,'El enlace de recuperación venció. Pide uno nuevo.');
-  const s=await v.json().catch(()=>null) as Session|null;
-  if(!s||!s.access_token)throw new HttpError(401,'El enlace de recuperación venció. Pide uno nuevo.');
-  if(s.user?.id!==e.owner)throw new HttpError(403,'Access denied');
+  // GoTrue may answer with a JSON session body, or with a 303 whose Location/body
+  // fragment carries the session tokens (#access_token=...&refresh_token=...).
+  const txt=await v.text();
+  let s:Session|null=null;
+  try{s=JSON.parse(txt) as Session}catch{}
+  if(!s||!s.access_token){
+   const carrier=(v.headers.get('location')||'')+'\n'+txt;
+   const i=carrier.indexOf('#');
+   const frag=i>=0?carrier.slice(i+1):'';
+   const at=frag.match(/access_token=([^&\"']+)/);
+   if(!at)throw new HttpError(401,'El enlace de recuperación venció. Pide uno nuevo.');
+   const rt=frag.match(/refresh_token=([^&\"']+)/);
+   s={access_token:decodeURIComponent(at[1]),refresh_token:rt?decodeURIComponent(rt[1]):'',expires_in:3600,user:{id:e.owner}};
+  }
   access_token=s.access_token;
   refresh_token=s.refresh_token||'';
+  await ownerAuth(access_token);
  }else{
   access_token=typeof rawToken==='string'?rawToken.trim():'';
   refresh_token=typeof rawRefresh==='string'?rawRefresh.trim():'';
