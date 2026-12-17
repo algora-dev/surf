@@ -77,26 +77,56 @@ async function requestPasswordReset(req:NextRequest,rawEmail:unknown){
    if(ownerUser.email&&ownerUser.email.toLowerCase()!==email)return {ok:true};
   }
  }catch{}
- const redirectTo=new URL('/admin',req.url).href;
- const r=await fetch(`${e.url}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`,{
+ // Generate the recovery token server-side and deliver the link in our own email:
+ // the Supabase project's Site URL is not set to this domain, so its default recovery
+ // email would redirect to localhost. Our link points at /admin?reset=<token>.
+ const link=await fetch(`${e.url}/auth/v1/admin/generate_link`,{
   method:'POST',
-  headers:{apikey:e.anon,'Content-Type':'application/json'},
-  body:JSON.stringify({email}),
+  headers:{apikey:e.secret,Authorization:`Bearer ${e.secret}`,'Content-Type':'application/json'},
+  body:JSON.stringify({type:'recovery',email}),
   cache:'no-store'
  });
- if(r.status===429)throw new HttpError(429,'Espera un minuto antes de pedir otro enlace.');
- if(!r.ok)throw new HttpError(503,'No se pudo enviar el enlace de recuperación. Inténtalo más tarde.');
+ if(!link.ok)throw new HttpError(503,'No se pudo crear el enlace de recuperación. Inténtalo más tarde.');
+ const g=await link.json() as {hashed_token?:string};
+ if(!g.hashed_token)throw new HttpError(503,'No se pudo crear el enlace de recuperación. Inténtalo más tarde.');
+ const site=(process.env.NEXT_PUBLIC_SITE_URL||new URL('/',req.url).origin).replace(/\/+$/,'');
+ const resetUrl=`${site}/admin?reset=${encodeURIComponent(g.hashed_token)}`;
+ if(!process.env.RESEND_API_KEY||!process.env.ENQUIRY_EMAIL_FROM)throw new HttpError(503,'El envío de correos no está configurado.');
+ const mail=await fetch('https://api.resend.com/emails',{
+  method:'POST',
+  headers:{Authorization:`Bearer ${process.env.RESEND_API_KEY}`,'Content-Type':'application/json','Idempotency-Key':`peninsula-reset/${g.hashed_token}`},
+  body:JSON.stringify({from:process.env.ENQUIRY_EMAIL_FROM,to:[email],subject:'Península · Restablecer tu contraseña',text:`Hola,\n\nRestablece tu contraseña con este enlace (válido por tiempo limitado):\n${resetUrl}\n\nSi no pediste este cambio, ignora este mensaje.\n\nPenínsula Surf School\nhttps://www.peninsulasurfschool.com`}),
+  signal:AbortSignal.timeout(5000)
+ });
+ if(mail.status===429)throw new HttpError(429,'Espera un minuto antes de pedir otro enlace.');
+ if(!mail.ok)throw new HttpError(503,'No se pudo enviar el enlace de recuperación. Inténtalo más tarde.');
  return {ok:true};
 }
 
-async function completePasswordReset(rawToken:unknown,rawRefresh:unknown,rawPassword:unknown):Promise<Session|undefined>{
- const access_token=typeof rawToken==='string'?rawToken.trim():'';
- const refresh_token=typeof rawRefresh==='string'?rawRefresh.trim():'';
+async function completePasswordReset(rawToken:unknown,rawRefresh:unknown,rawPassword:unknown,rawResetToken:unknown):Promise<Session|undefined>{
  const password=typeof rawPassword==='string'?rawPassword:'';
- if(!access_token||access_token.length>4000)throw new HttpError(401,'El enlace de recuperación venció. Pide uno nuevo.');
  if(password.length<8||password.length>300)throw new HttpError(400,'La nueva contraseña debe tener al menos 8 caracteres.');
- await ownerAuth(access_token);
  const e=env();
+ let access_token:string;
+ let refresh_token:string;
+ const resetToken=typeof rawResetToken==='string'?rawResetToken.trim():'';
+ if(resetToken){
+  // Email reset link path: exchange the recovery token for a session server-side
+  // (GoTrue returns JSON instead of redirecting when Accept: application/json).
+  if(!/^[a-f0-9]{16,200}$/i.test(resetToken))throw new HttpError(401,'El enlace de recuperación venció. Pide uno nuevo.');
+  const v=await fetch(`${e.url}/auth/v1/verify?token=${encodeURIComponent(resetToken)}&type=recovery`,{headers:{apikey:e.secret,Authorization:`Bearer ${e.secret}`,Accept:'application/json'},cache:'no-store',redirect:'manual'});
+  if(v.status!==200&&v.status!==303)throw new HttpError(401,'El enlace de recuperación venció. Pide uno nuevo.');
+  const s=await v.json().catch(()=>null) as Session|null;
+  if(!s||!s.access_token)throw new HttpError(401,'El enlace de recuperación venció. Pide uno nuevo.');
+  if(s.user?.id!==e.owner)throw new HttpError(403,'Access denied');
+  access_token=s.access_token;
+  refresh_token=s.refresh_token||'';
+ }else{
+  access_token=typeof rawToken==='string'?rawToken.trim():'';
+  refresh_token=typeof rawRefresh==='string'?rawRefresh.trim():'';
+  if(!access_token||access_token.length>4000)throw new HttpError(401,'El enlace de recuperación venció. Pide uno nuevo.');
+  await ownerAuth(access_token);
+ }
  const r=await fetch(`${e.url}/auth/v1/user`,{
   method:'PUT',
   headers:{apikey:e.anon,Authorization:`Bearer ${access_token}`,'Content-Type':'application/json'},
@@ -154,7 +184,7 @@ export async function POST(req:NextRequest){
    return NextResponse.json(await requestPasswordReset(req,b.email),{headers:{'Cache-Control':'no-store'}});
   }
   if(b.action==='completePasswordReset'){
-   const s=await completePasswordReset(b.access_token,b.refresh_token,b.password);
+   const s=await completePasswordReset(b.access_token,b.refresh_token,b.password,b.reset_token);
    return applySession(NextResponse.json({ok:true},{headers:{'Cache-Control':'no-store'}}),s);
   }
   if(b.action==='quickLogin'){

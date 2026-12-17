@@ -101,6 +101,8 @@ const req=(body,cookie='token')=>new NextRequest('https://test.invalid/api/admin
  assert.equal(badResetEmail.status,400);
  const shortPass=await adminRoute.POST(req({action:'completePasswordReset',access_token:'tok',refresh_token:'',password:'1234'},''));
  assert.equal(shortPass.status,400);
+ const badResetToken=await adminRoute.POST(req({action:'completePasswordReset',reset_token:'short',password:'longenough1'},''));
+ assert.equal(badResetToken.status,401);
 
  console.log('Push: subscription validation, storage, removal, route guards, reminders, 1-tap booking and password reset tests passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});

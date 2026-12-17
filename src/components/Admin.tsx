@@ -49,7 +49,7 @@ type MultiDayDraft={
  kind:'off'|'travel';
  title:string;
 };
-type RecoveryTokens={access_token:string;refresh_token:string};
+type RecoveryTokens={access_token?:string;refresh_token?:string;reset_token?:string};
 
 function dayShift(date:string,days:number){
  const d=new Date(date+'T12:00:00Z');
@@ -136,6 +136,15 @@ export default function Admin({demo=false,quick=false}:{demo?:boolean;quick?:boo
      setRecovery({access_token:params.get('access_token')!,refresh_token:params.get('refresh_token')||''});
      window.history.replaceState(null,'',window.location.pathname+window.location.search);
     }
+   }
+  }catch{}
+  // Email reset link: /admin?reset=<recovery token> (delivered by our own reset email)
+  try{
+   const q=new URLSearchParams(window.location.search);
+   const reset=q.get('reset');
+   if(reset&&/^[a-f0-9]{16,200}$/i.test(reset)){
+    setRecovery({reset_token:reset});
+    window.history.replaceState(null,'',window.location.pathname);
    }
   }catch{}
  },[]);
@@ -240,7 +249,7 @@ export default function Admin({demo=false,quick=false}:{demo?:boolean;quick?:boo
    setError(en?'Passwords do not match.':'Las contraseñas no coinciden.');
    return;
   }
-  if(await action({action:'completePasswordReset',access_token:recovery.access_token,refresh_token:recovery.refresh_token,password:newPass})){
+  if(await action({action:'completePasswordReset',access_token:recovery.access_token,refresh_token:recovery.refresh_token,reset_token:recovery.reset_token,password:newPass})){
    setRecovery(null);
    setNewPass('');
    setConfirmPass('');
